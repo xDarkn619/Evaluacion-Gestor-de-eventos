@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.centroeventos.controller.ListadoController"
+      spacing="12">
+    <padding>
+        <Insets top="16" right="16" bottom="8" left="16"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Eventos registrados" styleClass="titulo"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Nuevo evento" styleClass="boton-primario" onAction="#onNuevo"/>
+    </HBox>
+
+    <VBox spacing="8" VBox.vgrow="ALWAYS" styleClass="panel-tabla">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="txtBuscar" promptText="Buscar por cliente" prefWidth="260"/>
+            <ComboBox fx:id="cbFiltroTipo" prefWidth="190"/>
+        </HBox>
+
+        <TableView fx:id="tabla" styleClass="table-view" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="125"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="150"/>
+                <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95"/>
+                <TableColumn fx:id="colHorario" text="Horario" prefWidth="110"/>
+                <TableColumn fx:id="colInvitados" text="Invitados" prefWidth="80"/>
+                <TableColumn fx:id="colEspacios" text="Espacios" prefWidth="220"/>
+                <TableColumn fx:id="colCobro" text="Cobro" prefWidth="110"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Editar" onAction="#onEditar"/>
+            <Button text="Eliminar" styleClass="boton-eliminar" onAction="#onEliminar"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblTotales" styleClass="seccion"/>
+        </HBox>
+    </VBox>
+</VBox>
