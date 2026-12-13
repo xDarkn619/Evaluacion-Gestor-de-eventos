@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.centroeventos.controller.ResumenController"
+      spacing="12">
+    <padding>
+        <Insets top="16" right="16" bottom="8" left="16"/>
+    </padding>
+
+    <Label text="Resumen de cobros" styleClass="titulo"/>
+
+    <!-- Tarjetas con los totales -->
+    <HBox spacing="12">
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="Eventos registrados" styleClass="tarjeta-titulo"/>
+            <Label fx:id="lblTotalEventos" text="0" styleClass="tarjeta-valor"/>
+        </VBox>
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="Total cobrable" styleClass="tarjeta-titulo"/>
+            <Label fx:id="lblTotalCobrable" text="\$0" styleClass="tarjeta-valor"/>
+        </VBox>
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="Promedio por evento" styleClass="tarjeta-titulo"/>
+            <Label fx:id="lblPromedio" text="—" styleClass="tarjeta-valor"/>
+        </VBox>
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="Invitados en total" styleClass="tarjeta-titulo"/>
+            <Label fx:id="lblInvitados" text="0" styleClass="tarjeta-valor"/>
+        </VBox>
+    </HBox>
+
+    <!-- Desgloses -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="panel-tabla">
+            <Label text="Por tipo de evento" styleClass="seccion"/>
+            <TableView fx:id="tablaTipos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTipoNombre" text="Tipo"/>
+                    <TableColumn fx:id="colTipoCantidad" text="Eventos"/>
+                    <TableColumn fx:id="colTipoTotal" text="Total cobrable"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+
+            <Label text="Por espacio" styleClass="seccion"/>
+            <TableView fx:id="tablaEspacios" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colEspNombre" text="Espacio"/>
+                    <TableColumn fx:id="colEspUsos" text="Veces usado"/>
+                    <TableColumn fx:id="colEspRecargos" text="Recargos generados"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="panel-tabla">
+            <Label text="Próximos eventos" styleClass="seccion"/>
+            <TableView fx:id="tablaProximos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colProxFecha" text="Fecha"/>
+                    <TableColumn fx:id="colProxCliente" text="Cliente"/>
+                    <TableColumn fx:id="colProxTipo" text="Tipo"/>
+                    <TableColumn fx:id="colProxCobro" text="Cobro"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>
