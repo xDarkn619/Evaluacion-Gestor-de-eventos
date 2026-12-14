@@ -19,8 +19,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-
-/** Vista de resumen: totales cobrables, desglose por tipo y por espacio, y próximos eventos. */
 public class ResumenController {
 
     public record FilaTipo(String tipo, long cantidad, long total) { }
@@ -71,7 +69,6 @@ public class ResumenController {
 
         tablaProximos.setPlaceholder(new Label("No hay eventos próximos."));
 
-        // Se recalcula solo cada vez que cambia la lista de eventos
         ctx.getEventos().addListener((ListChangeListener<Evento>) cambio -> calcular());
         calcular();
     }
@@ -97,7 +94,6 @@ public class ResumenController {
         }
         tablaTipos.setItems(FXCollections.observableArrayList(porTipo));
 
-        // Por espacio
         List<FilaEspacio> porEspacio = new ArrayList<>();
         for (Espacio espacio : Espacio.TODOS) {
             long usos = eventos.stream().filter(e -> e.getEspacios().contains(espacio)).count();
@@ -105,7 +101,6 @@ public class ResumenController {
         }
         tablaEspacios.setItems(FXCollections.observableArrayList(porEspacio));
 
-        // Próximos eventos (desde hoy)
         LocalDate hoy = LocalDate.now();
         List<Evento> proximos = eventos.stream()
                 .filter(e -> !e.getFecha().isBefore(hoy))
