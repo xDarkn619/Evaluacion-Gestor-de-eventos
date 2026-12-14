@@ -5,9 +5,9 @@ import java.util.List;
 
 public class Espacio {
 
-    public static final Espacio SALON = new Espacio(1, "Salón", 0);               // principal, incluido en la tarifa base
-    public static final Espacio PIRCA = new Espacio(2, "La Pirca", 250_000);      // ceremonias de matrimonio
-    public static final Espacio TERRAZA_ESTE = new Espacio(3, "Terraza Este", 300_000); // mayor explanada
+    public static final Espacio SALON = new Espacio(1, "Salón", 0);           
+    public static final Espacio PIRCA = new Espacio(2, "La Pirca", 250_000);    
+    public static final Espacio TERRAZA_ESTE = new Espacio(3, "Terraza Este", 300_000);
 
 
     public static final List<Espacio> TODOS = List.of(SALON, PIRCA, TERRAZA_ESTE);
