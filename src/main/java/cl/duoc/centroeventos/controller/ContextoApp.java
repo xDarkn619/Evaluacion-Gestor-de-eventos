@@ -12,10 +12,6 @@ import javafx.scene.control.Label;
 
 import java.util.function.Consumer;
 
-/**
- * Estado compartido entre las tres vistas: acceso a datos, la lista de eventos,
- * el evento que se está editando, la navegación y la barra de mensajes.
- */
 public final class ContextoApp {
 
     private static final ContextoApp INSTANCIA = new ContextoApp();
@@ -33,7 +29,6 @@ public final class ContextoApp {
 
     private ContextoApp() { }
 
-    // ---------- datos ----------
 
     public ObservableList<Evento> getEventos() {
         return eventos;
@@ -63,8 +58,6 @@ public final class ContextoApp {
         recargar();
     }
 
-    // ---------- edición ----------
-
     public ObjectProperty<Evento> eventoEnEdicionProperty() {
         return eventoEnEdicion;
     }
@@ -77,8 +70,6 @@ public final class ContextoApp {
         eventoEnEdicion.set(evento);
     }
 
-    // ---------- navegación ----------
-
     public void setNavegador(Consumer<Vista> navegador) {
         this.navegador = navegador;
     }
@@ -86,8 +77,6 @@ public final class ContextoApp {
     public void navegar(Vista vista) {
         navegador.accept(vista);
     }
-
-    // ---------- mensajes ----------
 
     public void setBarraMensajes(Label barra) {
         this.barraMensajes = barra;
