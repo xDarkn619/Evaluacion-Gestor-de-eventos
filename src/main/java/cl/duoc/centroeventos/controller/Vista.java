@@ -1,6 +1,5 @@
 package cl.duoc.centroeventos.controller;
 
-/** Las tres vistas de la aplicación y el archivo FXML de cada una. */
 public enum Vista {
 
     REGISTRO("Registrar evento", "registro-view.fxml"),
