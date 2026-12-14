@@ -28,8 +28,6 @@ import java.util.Locale;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-
-/** Vista con la tabla de eventos registrados (consulta, edición y eliminación). */
 public class ListadoController {
 
     private static final String TODOS = "Todos los tipos";
@@ -71,7 +69,6 @@ public class ListadoController {
                         .collect(Collectors.joining(", "))));
         colCobro.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().calcularCobro()));
 
-        // La fecha y el cobro se ordenan por su valor real, pero se muestran formateados
         formatear(colFecha, fecha -> fecha.format(FMT_FECHA));
         formatear(colCobro, this::formatearMonto);
         colCobro.setStyle("-fx-alignment: CENTER-RIGHT;");
@@ -89,7 +86,6 @@ public class ListadoController {
         cbFiltroTipo.valueProperty().addListener((obs, anterior, actual) -> aplicarFiltro());
         filtrados.addListener((ListChangeListener<Evento>) cambio -> actualizarTotales());
 
-        // Doble clic sobre una fila = editar
         tabla.setRowFactory(tv -> {
             TableRow<Evento> fila = new TableRow<>();
             fila.setOnMouseClicked(evento -> {
@@ -117,7 +113,7 @@ public class ListadoController {
             ctx.mostrarError("Selecciona un evento de la tabla para editar.");
             return;
         }
-        ctx.setEventoEnEdicion(null);          // fuerza a recargar el formulario aunque sea el mismo evento
+        ctx.setEventoEnEdicion(null);         
         ctx.setEventoEnEdicion(seleccionado);
         ctx.navegar(Vista.REGISTRO);
         ctx.mostrarInfo("Editando " + describir(seleccionado)
