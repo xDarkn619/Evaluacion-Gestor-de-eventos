@@ -25,8 +25,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-
-/** Vista de ingreso y edición de un evento. */
 public class RegistroController {
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
@@ -61,7 +59,6 @@ public class RegistroController {
             actualizarCobroEstimado();
         });
 
-        // Horas en tramos de 30 minutos (00:00 a 23:30); un evento puede terminar pasada la medianoche
         List<String> horas = new ArrayList<>();
         for (LocalTime hora = LocalTime.MIDNIGHT; ; hora = hora.plusMinutes(30)) {
             horas.add(hora.format(FMT_HORA));
@@ -96,7 +93,6 @@ public class RegistroController {
         }
         chkIncluyeDj.selectedProperty().addListener((obs, anterior, actual) -> actualizarCobroEstimado());
 
-        // Cuando el listado pide editar un evento (o se cancela/elimina), el formulario reacciona
         ctx.eventoEnEdicionProperty().addListener((obs, anterior, actual) -> {
             if (actual == null) {
                 limpiarFormulario();
@@ -145,7 +141,6 @@ public class RegistroController {
         }
     }
 
-    // ---------- formulario ----------
 
     private void cargarEnFormulario(Evento evento) {
         enEdicion = evento;
@@ -239,7 +234,6 @@ public class RegistroController {
         }
     }
 
-    /** Muestra el cobro según tipo, espacios y DJ, sin esperar a que el resto del formulario esté completo. */
     private void actualizarCobroEstimado() {
         String tipo = cbTipo.getValue();
         List<Espacio> espacios = espaciosSeleccionados();
