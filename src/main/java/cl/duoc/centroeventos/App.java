@@ -25,7 +25,6 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         ContextoApp ctx = ContextoApp.get();
 
-        // Barra de mensajes compartida (abajo)
         Label lblMensaje = new Label();
         lblMensaje.setWrapText(true);
         lblMensaje.setMaxWidth(Double.MAX_VALUE);
@@ -33,7 +32,6 @@ public class App extends Application {
         lblMensaje.visibleProperty().bind(lblMensaje.textProperty().isNotEmpty());
         ctx.setBarraMensajes(lblMensaje);
 
-        // Barra de navegación (arriba) + carga de las 3 vistas
         BorderPane raiz = new BorderPane();
         HBox barra = new HBox();
         barra.getStyleClass().add("barra-nav");
@@ -59,7 +57,7 @@ public class App extends Application {
         }
 
         grupo.selectedToggleProperty().addListener((obs, anterior, actual) -> {
-            if (actual == null) {            // no permitir dejar todas sin seleccionar
+            if (actual == null) {            
                 if (anterior != null) {
                     anterior.setSelected(true);
                 }
@@ -80,8 +78,7 @@ public class App extends Application {
         stage.setTitle("Centro de Eventos");
         stage.setScene(scene);
         stage.show();
-
-        // Vista inicial y carga de datos
+        
         ctx.navegar(Vista.LISTADO);
         try {
             ctx.recargar();
